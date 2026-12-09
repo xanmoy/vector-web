@@ -22,3 +22,29 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+
+      - name: Capture browser screenshots
+        run: |
+          set -e
+          mkdir -p screenshots
+          pnpm start > /tmp/vector-web-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/ > /dev/null
+          CHROME=$(command -v google-chrome || command -v chromium || true)
+          if [ -z "$CHROME" ]; then
+            echo "Chromium unavailable on this runner, screenshots skipped"
+            exit 0
+          fi
+          "$CHROME" --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --force-device-scale-factor=1 --window-size=1440,2400 --screenshot=screenshots/home-desktop.png http://127.0.0.1:3000/
+          "$CHROME" --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --force-device-scale-factor=1 --window-size=800,1600 --screenshot=screenshots/home-tablet.png http://127.0.0.1:3000/
+          "$CHROME" --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --force-device-scale-factor=1 --window-size=390,1400 --screenshot=screenshots/home-mobile.png http://127.0.0.1:3000/
+          "$CHROME" --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --force-device-scale-factor=1 --window-size=1440,2000 --screenshot=screenshots/docs-desktop.png http://127.0.0.1:3000/docs/getting-started
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-audit
+          path: screenshots/
+          if-no-files-found: warn
