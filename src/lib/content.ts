@@ -30,3 +30,14 @@ export function getPost(slug: string) {
   const source = fs.readFileSync(path.join(root, "blog", `${slug}.mdx`), "utf8");
   return { ...getPosts().find((post) => post.slug === slug)!, content: matter(source).content };
 }
+
+export function getDocsSearchIndex() {
+  return docs.map(({slug,title}) => {
+    const doc = getDoc(slug);
+    const body = (doc?.content ?? "")
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/[#*`\[\]|]/g, " ")
+      .replace(/\s+/g, " ").trim();
+    return { slug, title, description: doc?.description ?? "", body };
+  });
+}

@@ -8,7 +8,7 @@ Official website for [Vector](https://github.com/xanmoy/vector), an open-source 
 
 ## Stack
 
-Next.js App Router, React 19, strict TypeScript, Tailwind CSS 4, Geist fonts, MDX content, Shiki, Lucide, next-themes and GitHub REST API. Server components are used by default; client components are scoped to navigation, theme switching, search and terminal demonstrations.
+Next.js App Router, React 19, strict TypeScript, Tailwind CSS 4, Geist fonts, MDX content, Shiki-highlighted code blocks, Lucide, next-themes and GitHub REST API. Server components are used by default; client components are scoped to navigation, theme switching, search and terminal demonstrations.
 
 ## Architecture
 
