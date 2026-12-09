@@ -19,3 +19,29 @@
 body,.site-header,.site-footer,.workflow-card,.info-card,.feature-item,.architecture-node{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
 .footer-brand{display:inline-flex;align-items:center;gap:9px}
 @media(max-width:760px){.terminal-output{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+/* Layout polish: protect narrow viewports without shrinking terminal text. */
+html{scroll-padding-top:94px}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:520px;background:radial-gradient(ellipse at 50% 28%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 65%)}
+.hero-note{font-family:var(--font-geist-mono),monospace;letter-spacing:.025em}
+.terminal-showcase{width:100%;min-width:0}
+.terminal-window{box-shadow:0 24px 70px #0005,0 0 0 5px color-mix(in srgb,var(--border) 30%,transparent)}
+.terminal-output{scrollbar-color:#555960 #151619}
+.demo-tabs button{min-height:44px}
+.demo-tabs button[aria-selected=true]{box-shadow:inset 0 -2px var(--accent)}
+.two-columns>*{min-width:0}
+.info-card,.workflow-card,.feature-item{overflow-wrap:anywhere}
+.architecture-flow{width:100%}
+.command-bar{gap:12px}
+.command-bar button{flex-shrink:0;min-height:32px}
+.prose :is(ul,ol){list-style-position:outside}
+.prose ul{list-style-type:disc}
+.prose ol{list-style-type:decimal}
+.prose :is(ul,ol) li{margin-block:6px}
+.prose a:hover{text-decoration-thickness:2px}
+.search-field:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1000px){.desktop-links{gap:16px}.header-inner{gap:16px}}
+@media(max-width:880px){.desktop-links{display:none}.menu-toggle{display:flex}.mobile-links{display:flex;flex-direction:column;position:absolute;top:69px;background:var(--bg);border-bottom:1px solid var(--border);left:0;right:0;padding:16px 20px;box-shadow:0 16px 24px #0002}.mobile-links a{padding:13px 6px;font-size:14px;color:var(--secondary)}}
+@media(max-width:760px){html{scroll-padding-top:82px}.mobile-links{top:61px}.hero::before{height:360px}.terminal-output{font-size:12px;line-height:1.85;white-space:pre;overflow-wrap:normal;min-height:300px}.terminal-line{min-height:22px}.command-block pre{font-size:12px}.hero .button-row .btn{min-height:44px}.footer-groups a{padding-block:3px}}
+@media(max-width:360px){.hero h1{font-size:40px}.header-inner{gap:8px}.header-actions{gap:3px}.demo-tabs button{padding-inline:6px}}
