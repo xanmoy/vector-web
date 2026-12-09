@@ -1,0 +1,10 @@
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/page-header";
+export const metadata: Metadata = { title: "Roadmap", description: "Vector's transparent, evolving development direction.", alternates: { canonical: "/roadmap" } };
+const groups = [
+  { title: "Implemented", note: "Confirmed in the current native project documentation", items: ["GTK4 / Libadwaita native window", "VTE-backed PTY and shell sessions", "Compact tabs and dynamic titles", "Keyboard shortcuts and clipboard operations", "Context menu and select all", "Font zoom and terminal reset", "10,000-line scrollback", "Desktop launcher and icon"] },
+  { title: "In development", note: "Work requiring further testing and hardening", items: ["Reliability and responsiveness hardening", "Unicode and terminal compatibility testing", "Wayland / X11 behavior validation", "Accessibility review", "Performance and resource-use evaluation"] },
+  { title: "Planned", note: "Published in the current source repository's roadmap", items: ["Terminal search and scrollbar", "Persistent preferences", "Custom fonts and themes", "Multiple windows and improved session management", "Performance benchmarks", "RPM and Flatpak distribution"] },
+  { title: "Under consideration", note: "Ideas, not delivery commitments", items: ["Split panes", "Working-directory inheritance", "Session profiles and restoration", "Configurable keyboard shortcuts", "Additional packaging formats"] },
+];
+export default function Roadmap() { return <><PageHeader eyebrow="Project / Direction" title="A roadmap, not a promise." description="Vector is developed openly. Priorities can change as reliability, compatibility and community feedback shape the project."/><section className="shell page-section"><div className="roadmap-column">{groups.map(g => <div key={g.title}><h2>{g.title}</h2><p className="status-label">{g.note}</p><ul>{g.items.map(i => <li key={i}>{i}</li>)}</ul></div>)}</div><div className="notice">There are no published timelines, completion percentages or guaranteed delivery dates. <a href="https://github.com/xanmoy/vector/issues">Discuss features on GitHub ↗</a></div></section></>; }

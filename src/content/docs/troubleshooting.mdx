@@ -1,0 +1,42 @@
+---
+title: Troubleshooting
+description: Common source-build and runtime diagnostics for Vector.
+---
+# Troubleshooting
+
+Vector is pre-stable. When investigating an issue, record the Linux distribution, desktop environment, session protocol, package versions and exact error output.
+
+## Meson cannot find GTK4 or VTE
+
+Confirm the Fedora development packages are installed. GTK4 **4.10+**, Libadwaita and **vte-2.91-gtk4** are required by `native/meson.build`.
+
+```bash
+pkg-config --modversion gtk4
+pkg-config --modversion libadwaita-1
+pkg-config --modversion vte-2.91-gtk4
+```
+
+## Reconfigure a build
+
+If dependencies changed since initial setup, reconfigure with Meson before compiling again.
+
+```bash
+meson setup --reconfigure build-native native
+meson compile -C build-native
+```
+
+## The desktop launcher is missing
+
+Running `./build-native/vector` does not install a launcher. The Meson install step installs the `.desktop` entry and icon.
+
+```bash
+sudo meson install -C build-native
+```
+
+## Terminal rendering or keyboard problems
+
+Note whether you are using Wayland or X11, how to reproduce the behavior, and your relevant library versions. Compatibility testing is ongoing.
+
+## File a useful issue
+
+Report problems at [github.com/xanmoy/vector/issues](https://github.com/xanmoy/vector/issues). Include expected and observed behavior, reproduction steps, errors and screenshots when useful. Redact credentials, tokens, hostnames and private terminal output.

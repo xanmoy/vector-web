@@ -1,69 +1,29 @@
-import Image from "next/image";
-
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Braces, Clipboard, Github, Keyboard, Layers, Monitor, TerminalSquare, Type, Zap } from "lucide-react";
+import { TerminalDemo } from "@/components/terminal-demo";
+import { CopyCommand } from "@/components/copy-command";
+import { getRepository, getReleases } from "@/lib/github";
+import { fedoraInstall, site } from "@/lib/site";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+const features = [
+  { icon: Monitor, title: "Desktop-native", description: "Built with GTK4 and Libadwaita, with Linux-native window controls and system styling." },
+  { icon: TerminalSquare, title: "Real shell sessions", description: "VTE-backed pseudo-terminal sessions run your actual shell and command-line programs." },
+  { icon: Layers, title: "Compact tabs", description: "Manage shell sessions with compact tabs that disappear when there is only one." },
+  { icon: Keyboard, title: "Keyboard-first", description: "Move between tabs, open sessions, and manage the terminal using familiar shortcuts." },
+  { icon: Clipboard, title: "Clipboard and selection", description: "Copy, paste, select all, and access terminal actions from the context menu." },
+  { icon: Type, title: "Comfortable text", description: "Font zoom, reset, and 10,000 lines of per-session scrollback." },
+];
+export default async function Home() {
+  const [repo, releases] = await Promise.all([getRepository(), getReleases()]);
+  return <>
+    <section className="hero shell"><div className="eyebrow"><span className="status-dot"/> Open source · Native Linux</div><h1>Your terminal.<br/><span>Your workspace.</span></h1><p className="hero-desc">A thoughtfully designed native Linux terminal for developers, data engineers and infrastructure professionals who live on the command line.</p><div className="button-row"><Link className="btn btn-primary" href="/download">Build from source <ArrowRight size={15}/></Link><a className="btn" href={site.repo} target="_blank" rel="noopener noreferrer"><Github size={16}/> View on GitHub <ArrowUpRight size={14}/></a></div><div className="hero-note">v0.1.0 · Active development · Pre-stable</div><TerminalDemo/></section>
+    <section className="section"><div className="shell two-columns"><div><span className="eyebrow">01 / Philosophy</span><h2>Built for the way<br/>engineers work.</h2><p>A terminal is not a destination. It is where real work happens. Vector keeps the interface quiet and the command line in focus.</p></div><div><div className="editorial-line"><strong>Less interface. More flow.</strong><p>Restraint in the UI creates more space for commands, logs and output.</p></div><div className="editorial-line"><strong>At home on Linux.</strong><p>Uses the native GTK stack instead of simulating another desktop.</p></div><div className="editorial-line"><strong>Comfort for longer sessions.</strong><p>Readable text, keyboard navigation and practical session management.</p></div></div></div></section>
+    <section className="section" id="features"><div className="shell"><div className="section-intro"><span className="eyebrow">02 / Capabilities</span><h2>The essentials, considered.</h2><p>Implemented in the current native application. No speculative features presented as shipping.</p></div><div className="feature-grid">{features.map(({ icon: Icon, title, description }) => <div className="feature-item" key={title}><Icon size={22} strokeWidth={1.6}/><h3>{title}</h3><p>{description}</p></div>)}</div><p className="muted" style={{fontSize:12,marginTop:20}}>Compatibility, accessibility and performance testing are ongoing. <Link className="accent" href="/roadmap">See the roadmap →</Link></p></div></section>
+    <section className="section"><div className="shell"><div className="section-intro"><span className="eyebrow">03 / Workflows</span><h2>One terminal. Many disciplines.</h2><p>Vector runs your shell. Use the tools you already rely on—without proprietary integrations or a new workflow to learn.</p></div><div className="workflow-grid">{[{n:"01",title:"Data engineering",desc:"Inspect datasets, validate transformations and work with database clients and pipeline tooling.",tools:"Python / SQL / Airflow / Spark / Kafka / ClickHouse"},{n:"02",title:"DevOps & SRE",desc:"Operate containers, inspect cluster state, work remotely and troubleshoot production systems.",tools:"Docker / Kubernetes / Terraform / SSH"},{n:"03",title:"Software development",desc:"Move comfortably between editors, Git, builds, tests and local development servers.",tools:"Git / package managers / compilers / test suites"},{n:"04",title:"Platform engineering",desc:"Work across cloud environments and infrastructure CLIs using familiar terminal conventions.",tools:"Cloud CLIs / remote hosts / infrastructure tools"}].map(w => <div className="workflow-card" key={w.n}><span>{w.n} / WORKSPACE</span><h3>{w.title}</h3><p>{w.desc}</p><div className="tools">{w.tools}</div></div>)}</div></div></section>
+    <section className="section"><div className="shell two-columns"><div><span className="eyebrow">04 / Under the hood</span><h2>Native by architecture.</h2><p>Vector's current desktop frontend is written in C, using GTK4, Libadwaita and VTE. Meson and Ninja handle the build.</p><p>VTE provides rendering, terminal emulation and PTY behavior. A separate experimental Rust/WGPU implementation exists in the repository; it is not the renderer used by the native app.</p><Link className="btn" href="/docs/architecture">Explore the architecture <ArrowRight size={15}/></Link></div><div className="architecture-flow">{["GTK4 / Libadwaita", "Tab and session management", "VTE terminal widget", "Pseudo-terminal (PTY)", "Shell / CLI applications"].map((item,i) => <div key={item}><div className="architecture-node">{item}</div>{i<4&&<div className="architecture-arrow">↓</div>}</div>)}</div></div></section>
+    <section className="section"><div className="shell two-columns"><div><span className="eyebrow">05 / Get started</span><h2>Build it. Run it.<br/>Make it yours.</h2><p>Vector is currently source-first. Fedora is the primary development target, with a reproducible native build using Meson.</p><Link className="btn" href="/docs/installation">Full installation guide <ArrowRight size={15}/></Link></div><CopyCommand command={fedoraInstall} label="FEDORA / VERIFIED PROJECT INSTRUCTIONS"/></div></section>
+    <section className="section"><div className="shell two-columns"><div><span className="eyebrow">06 / Open source</span><h2>Built in the open.</h2><p>Vector is open-source under GPL-3.0-or-later. Explore the implementation, report reproducible issues, or contribute to the project as it matures.</p><div className="button-row"><a href={site.repo} className="btn btn-primary" target="_blank" rel="noopener noreferrer"><Braces size={16}/> Source code</a><a href={`${site.repo}/issues`} className="btn" target="_blank" rel="noopener noreferrer">Report an issue</a><Link href="/contribute" className="btn">Contribute</Link></div></div><div className="info-card"><div className="eyebrow">Repository snapshot</div>{repo ? <div className="stats"><div><strong>{repo.stargazers_count.toLocaleString()}</strong><span>STARS</span></div><div><strong>{repo.forks_count.toLocaleString()}</strong><span>FORKS</span></div><div><strong>{repo.open_issues_count.toLocaleString()}</strong><span>OPEN ISSUES + PRS</span></div></div> : <p>GitHub statistics are temporarily unavailable.</p>}<div className="editorial-line"><strong>License</strong><p>{repo?.license?.spdx_id || "GPL-3.0-or-later"}</p></div><div className="editorial-line"><strong>Latest published release</strong><p>{releases?.[0] ? <a href={releases[0].html_url}>{releases[0].tag_name}</a> : "No published release yet"}</p></div><div className="editorial-line"><strong>Continuous integration</strong><p><a href={`${site.repo}/actions`} target="_blank" rel="noopener noreferrer" className="accent">View current GitHub Actions status ↗</a></p></div></div></div></section>
+    <section className="section cta-section"><div className="shell"><Zap className="accent" size={25}/><h2>Make the command line<br/>your workspace.</h2><p>Try the native build, follow the roadmap, and help shape a terminal designed around everyday engineering.</p><div className="button-row"><Link className="btn btn-primary" href="/download">Get started <ArrowRight size={16}/></Link><a className="btn" href={site.repo} target="_blank" rel="noopener noreferrer"><Github size={16}/> GitHub</a></div></div></section>
+  </>;
 }

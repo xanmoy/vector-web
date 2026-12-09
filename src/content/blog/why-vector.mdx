@@ -1,0 +1,28 @@
+---
+title: Why we're building Vector
+description: A short introduction to the philosophy behind a native Linux terminal.
+date: 2026-12-09
+author: Tanmoy Ganguly
+tags: [Product, Linux, Design]
+---
+# Why we're building Vector
+
+A terminal often stays open for much of an engineer's working day. It carries everything from small Git commands to database clients, shell sessions and long-running logs.
+
+Vector is an experiment in making that environment feel considered: native to Linux, restrained in appearance and oriented toward the commands that matter.
+
+## Start with the essentials
+
+The current implementation uses GTK4, Libadwaita and VTE. That choice favors established Linux desktop components over inventing an entirely new renderer for the native app.
+
+Tabs, native window controls, shell sessions, keyboard shortcuts, clipboard operations and scrollback form the first layer. Much more remains to be tested before calling the product stable.
+
+## Work with existing tools
+
+Vector does not reinvent Python, Git, SSH, container tooling or database CLIs. It provides a terminal in which your existing shell tools can run.
+
+## Build in the open
+
+The repository is public and GPL-3.0-or-later licensed. Design and engineering decisions are easier to evaluate when their implementation, limitations and roadmap are visible.
+
+The goal is not a list of impressive claims. It is a tool that becomes more dependable with each verified improvement.

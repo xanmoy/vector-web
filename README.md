@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vector — Official Website
 
-## Getting Started
+Official website for [Vector](https://github.com/xanmoy/vector), an open-source native Linux terminal for developers, data engineers and infrastructure professionals.
 
-First, run the development server:
+**Proposed domain:** https://vector.xanmoy.dev  
+**Website source:** https://github.com/xanmoy/vector-web  
+**Application source:** https://github.com/xanmoy/vector
+
+## Stack
+
+Next.js App Router, React 19, strict TypeScript, Tailwind CSS 4, Geist fonts, MDX content, Shiki, Lucide, next-themes and GitHub REST API. Server components are used by default; client components are scoped to navigation, theme switching, search and terminal demonstrations.
+
+## Architecture
+
+- `src/app` — pages, SEO, sitemap, error and loading states.
+- `src/components` — shared layout, terminal demo, document rendering and interactive primitives.
+- `src/content/docs` — source-controlled MDX documentation.
+- `src/content/blog` — MDX engineering articles.
+- `src/lib` — site configuration, content parsing and server-only GitHub integration.
+- `public/branding` — official Vector branding asset.
+- `tests` — content and claim validation.
+- `.github/workflows` — lint, typecheck, tests and production build checks.
+
+## Local development
+
+Use Node.js 22+ and pnpm 10:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+corepack enable
+pnpm install --no-frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` if needed.
 
-## Learn More
+| Variable | Description |
+| --- | --- |
+| `GITHUB_TOKEN` | Optional **server-side only** token for increasing the GitHub API rate allowance. Never prefix with `NEXT_PUBLIC_`. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL, defaults to `https://vector.xanmoy.dev`. |
 
-To learn more about Next.js, take a look at the following resources:
+GitHub requests are cached for one hour, time out after six seconds and degrade gracefully if GitHub is unavailable. Release assets are only shown when returned by the API.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation and blog authoring
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Documentation lives in `src/content/docs/{slug}.mdx`; update `src/lib/site.ts` when adding a document route. Blog posts live in `src/content/blog` with frontmatter `title`, `description`, `date`, `author`, and `tags`. Keep shipping claims consistent with the actual [Vector application repository](https://github.com/xanmoy/vector).
 
-## Deploy on Vercel
+## Quality checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm format:check
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+CI installs dependencies, runs lint, typecheck, tests and build on pushes and pull requests. A frozen lockfile will be enabled after the first validated lockfile is generated and committed. Aim for WCAG 2.2 AA and strong Lighthouse scores; **scores are not asserted without measurement**.
+
+## Deployment
+
+1. Import `xanmoy/vector-web` into Vercel as a Next.js project.
+2. Set `NEXT_PUBLIC_SITE_URL=https://vector.xanmoy.dev` and optionally `GITHUB_TOKEN` as a server-only environment variable.
+3. Use Vercel previews for pull requests; verify build, content and responsive layout before production release.
+4. Configure `vector.xanmoy.dev` as a custom domain in Vercel and follow Vercel's displayed DNS record instructions in your DNS provider. Confirm SSL, redirects, sitemap and metadata after DNS propagation.
+
+Do not assume the domain is active simply because it is configured in code.
+
+## Contributions
+
+Issues and pull requests are welcome. Include a reproducible scenario for defects. The product is licensed under GNU GPL-3.0-or-later; see the [application LICENSE](https://github.com/xanmoy/vector/blob/main/LICENSE).

@@ -1,0 +1,56 @@
+---
+title: Installation
+description: Build, update, install and uninstall Vector on Linux.
+---
+# Installation
+
+Vector currently provides a documented Fedora source build. Other distributions are **not yet verified**. No RPM, DEB, Flatpak or AppImage should be assumed available until published in [GitHub Releases](https://github.com/xanmoy/vector/releases).
+
+## Fedora requirements
+
+- GTK4 4.10 or later, Libadwaita and VTE 2.91 for GTK4.
+- Git, GCC, Meson, Ninja and pkg-config.
+- A compatible Linux graphical session.
+
+## Build and run
+
+```bash
+sudo dnf install git gcc meson ninja-build \
+  pkgconf-pkg-config gtk4-devel \
+  libadwaita-devel vte291-gtk4-devel
+
+git clone https://github.com/xanmoy/vector.git
+cd vector
+meson setup build-native native
+meson compile -C build-native
+./build-native/vector
+```
+
+## Update from Git
+
+```bash
+git pull --ff-only origin main
+meson compile -C build-native
+./build-native/vector
+```
+
+## Optional system installation
+
+Meson installs the executable, desktop entry and application icon.
+
+```bash
+sudo meson install -C build-native
+vector
+```
+
+## Uninstall
+
+Run from the original checkout with its build directory intact. If you only launched `./build-native/vector`, there is nothing system-wide to uninstall.
+
+```bash
+sudo ninja -C build-native uninstall
+```
+
+## Other distributions
+
+Ubuntu, Debian, Arch and other Linux distributions require equivalent packages. Build and runtime behavior have not yet been validated, so avoid treating translated package commands as tested instructions.

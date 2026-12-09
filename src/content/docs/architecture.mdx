@@ -1,0 +1,51 @@
+---
+title: Architecture
+description: The GTK4, Libadwaita, VTE and PTY architecture behind the Vector terminal.
+---
+# Architecture
+
+The current desktop application is a **native C program using GTK4, Libadwaita and VTE**. Meson/Ninja builds the executable. The experimental Rust/WGPU code in the repository is a separate prototype.
+
+## Native application stack
+
+```text
+GTK4 / Libadwaita
+        ↓
+Tab and session management
+        ↓
+VTE terminal widget
+        ↓
+Pseudo-terminal (PTY)
+        ↓
+Shell / CLI applications
+```
+
+## Core components
+
+| Component | Responsibility |
+| --- | --- |
+| `native/main.c` | Application windows, shell sessions, tabs and UI actions |
+| GTK4 | Native widgets, input and windowing |
+| Libadwaita | Desktop styling and tab components |
+| VTE | Terminal emulation, PTY, rendering and scrollback |
+| Meson / Ninja | Compilation and installation |
+
+## Source layout
+
+```text
+vector/
+├── native/       # Current GTK4 desktop application
+├── src/          # Experimental Rust terminal engine
+├── assets/       # Official icon
+├── docs/         # Engineering notes
+├── .github/      # CI workflows
+└── LICENSE
+```
+
+## Separate Rust experiment
+
+The Rust/WGPU implementation is experimental. The native C application **does not use a custom WGPU renderer**. Architecture and performance descriptions for one implementation should not be attributed to the other.
+
+## Testing priorities
+
+Manual desktop validation remains important for PTY lifecycle, resizing, Unicode, clipboard behavior, resource use and Wayland/X11 environments. See [GitHub Actions](https://github.com/xanmoy/vector/actions) for current CI results.
