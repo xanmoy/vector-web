@@ -33,7 +33,7 @@ export function DocsSearch({ index }: { index: SearchEntry[] }) {
   return <div className="docs-search"><label className="search-field"><Search size={15} aria-hidden="true"/>
     <input ref={input} value={query} onChange={event => setQuery(event.target.value)}
       placeholder="Search documentation…" aria-label="Search documentation" aria-controls="docs-search-results" />
-    <kbd aria-hidden="true">⌘K</kbd>
+    <kbd aria-hidden="true">Ctrl K</kbd>
   </label>
   {term && <div className="search-results" id="docs-search-results" role="status">
     {results.length ? results.map(result => <Link key={result.slug} href={`/docs/${result.slug}`} onClick={() => setQuery("")}>

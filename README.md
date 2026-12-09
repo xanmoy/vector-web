@@ -58,7 +58,7 @@ pnpm build
 pnpm format:check
 ```
 
-CI uses the committed pnpm lockfile, then runs lint, typecheck, tests and the production build on pushes and pull requests. Aim for WCAG 2.2 AA and strong Lighthouse scores; **scores are not asserted without measurement**.
+CI uses the committed pnpm lockfile, then runs lint, typecheck, tests and the production build on pushes and pull requests. A headless Chromium screenshot audit records the homepage at desktop, tablet and mobile widths and the getting-started documentation page when Chrome is available on the runner. Aim for WCAG 2.2 AA and strong Lighthouse scores; **scores are not asserted without measurement**.
 
 ## Deployment
 

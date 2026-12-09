@@ -28,7 +28,6 @@ export default async function Home() {
     applicationCategory: "DeveloperApplication",
     url: site.url,
     license: `${site.repo}/blob/main/LICENSE`,
-    downloadUrl: site.repo,
     softwareVersion: "0.1.0",
     author: { "@type": "Person", name: "Tanmoy Ganguly", url: "https://www.xanmoy.dev" },
   }).replace(/</g, "\\u003c");

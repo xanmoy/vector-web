@@ -10,7 +10,12 @@
 .prose .highlighted-code{margin:20px 0;background:#161719}
 .prose .highlighted-code pre{margin:0;border:0;border-radius:0;background:#161719!important;padding:20px 22px;overflow-x:auto}
 .prose .highlighted-code pre code{background:transparent;padding:0;color:inherit}
-.prose .highlighted-code pre .line{display:block;min-height:1.7em}
+.prose .highlighted-code pre .line{display:inline;min-height:0}
 .docs-search .search-field kbd{font:10px var(--font-geist-mono),monospace;color:var(--muted);white-space:nowrap}
 .docs-search .search-results a strong{font-weight:550;display:block;color:var(--fg)}
 .docs-search .search-results a span{display:block;font-size:11px;line-height:1.5;margin-top:5px}
+
+/* Theme changes remain quiet and respect system reduced-motion preferences. */
+body,.site-header,.site-footer,.workflow-card,.info-card,.feature-item,.architecture-node{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.footer-brand{display:inline-flex;align-items:center;gap:9px}
+@media(max-width:760px){.terminal-output{white-space:pre-wrap;overflow-wrap:anywhere}}

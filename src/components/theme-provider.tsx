@@ -2,5 +2,5 @@
 import { ThemeProvider as Provider } from "next-themes";
 import type { ReactNode } from "react";
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  return <Provider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>{children}</Provider>;
+  return <Provider attribute="class" defaultTheme="dark" enableSystem>{children}</Provider>;
 }
