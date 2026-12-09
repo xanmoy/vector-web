@@ -27,7 +27,7 @@ Use Node.js 22+ and pnpm 10:
 
 ```bash
 corepack enable
-pnpm install --no-frozen-lockfile
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -58,7 +58,7 @@ pnpm build
 pnpm format:check
 ```
 
-CI installs dependencies, runs lint, typecheck, tests and build on pushes and pull requests. A frozen lockfile will be enabled after the first validated lockfile is generated and committed. Aim for WCAG 2.2 AA and strong Lighthouse scores; **scores are not asserted without measurement**.
+CI uses the committed pnpm lockfile, then runs lint, typecheck, tests and the production build on pushes and pull requests. Aim for WCAG 2.2 AA and strong Lighthouse scores; **scores are not asserted without measurement**.
 
 ## Deployment
 
