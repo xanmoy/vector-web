@@ -1,0 +1,34 @@
+---
+title: What a Linux pseudo-terminal actually does
+description: How the native terminal, shell and PTY work together.
+date: "2026-12-10"
+author: Tanmoy Ganguly
+tags: [Linux, Architecture, PTY]
+---
+# What a Linux pseudo-terminal actually does
+
+A terminal emulator is not a shell. The emulator provides the visible interface and handles terminal input and output; the shell interprets commands and launches programs.
+
+## A pair of endpoints
+
+A pseudo-terminal provides a master and slave endpoint. The terminal emulator communicates through the master while the shell and its programs interact with the slave in a way that resembles a traditional terminal.
+
+```text
+Terminal emulator
+       ↕
+    PTY master
+       ↕
+    PTY slave
+       ↕
+ Shell / programs
+```
+
+## Vector's native implementation
+
+Vector uses the GTK4 version of VTE to handle terminal emulation and pseudo-terminal sessions. GTK4 and Libadwaita provide the native desktop interface. The separate experimental Rust/WGPU engine is not responsible for rendering the current native app.
+
+## Why lifecycle testing matters
+
+Resizing, process exits, terminal reset and interactive programs are important behaviors to test. An application that runs a simple shell command is not automatically compatible with every terminal protocol or workload.
+
+Read the [architecture documentation](/docs/architecture) for the current implementation boundary.

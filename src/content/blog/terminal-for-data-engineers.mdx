@@ -1,0 +1,34 @@
+---
+title: A terminal for data engineering workflows
+description: Practical ways to use a native terminal for pipeline development, SQL and validation.
+date: "2026-12-10"
+author: Tanmoy Ganguly
+tags: [Data engineering, Workflows, Linux]
+---
+# A terminal for data engineering workflows
+
+A data engineer's command line is often a meeting point between multiple systems: local Python transformations, database clients, version control and remote infrastructure. Vector keeps those tools in a familiar shell rather than introducing a proprietary workflow.
+
+## Separate work by session
+
+Use tabs to keep a pipeline run separate from a database inspection or a remote shell. Dynamic titles help distinguish sessions. The tools and credentials remain managed by your shell and installed clients.
+
+## Make validation repeatable
+
+A typical local workflow might look like this:
+
+```bash
+git status --short
+python -m pytest -q
+python pipeline.py --validate
+```
+
+The last command is an illustrative project-specific script, not a feature included with Vector. Keep reproducible validation in source control rather than relying on terminal history alone.
+
+## Inspect data at the source
+
+A database client such as ClickHouse's command-line client can execute queries in a Vector session when installed and configured. Vector does not bundle these clients or manage connections.
+
+## Know the limits
+
+The native application is still pre-stable. Long-running pipeline sessions and large output streams should be part of ongoing compatibility and resource-use testing. See the [roadmap](/roadmap) for the current scope.

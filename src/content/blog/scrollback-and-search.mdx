@@ -1,0 +1,30 @@
+---
+title: Scrollback, search and the cost of keeping context
+description: Understanding terminal history without confusing it with durable logs.
+date: "2026-12-10"
+author: Tanmoy Ganguly
+tags: [Terminal, Performance, Workflows]
+---
+# Scrollback, search and the cost of keeping context
+
+Terminal output often contains context that matters after a process has finished: an error, a validation result or a deployment warning.
+
+## Keep recent output accessible
+
+The native Vector application currently configures VTE for 50,000 lines of scrollback per session. Its search bar can find text within the active terminal, and the scrollbar helps navigate recent output.
+
+## Scrollback is not durable storage
+
+For important output, save logs explicitly. For example, in a shell with the relevant tools installed:
+
+```bash
+python pipeline.py 2>&1 | tee pipeline.log
+```
+
+This is an example shell workflow, not a Vector-specific command. Review logs before sharing them because they may contain sensitive information.
+
+## Measure before making performance claims
+
+Output volume, line length, terminal sequences and session count can affect resource usage. Vector has not published a comprehensive performance benchmark. Measuring reproducible workloads is more useful than claiming that a fixed history limit guarantees low memory use.
+
+See [keyboard shortcuts](/docs/shortcuts) for the current search controls.
