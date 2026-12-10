@@ -37,6 +37,10 @@ sudo meson install -C build-native
 
 Note whether you are using Wayland or X11, how to reproduce the behavior, and your relevant library versions. Compatibility testing is ongoing.
 
+## Preferences do not apply
+
+Open Preferences from the application menu and save after changing settings. If saving fails, inspect the message in the dialog and confirm your user can write to the Vector configuration directory. Manually edited configuration is read when creating a new session.
+
 ## File a useful issue
 
 Report problems at [github.com/xanmoy/vector/issues](https://github.com/xanmoy/vector/issues). Include expected and observed behavior, reproduction steps, errors and screenshots when useful. Redact credentials, tokens, hostnames and private terminal output.

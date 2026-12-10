@@ -1,23 +1,42 @@
 ---
 title: Configuration
-description: Current preferences and customization capabilities of Vector.
+description: Configure persistent terminal fonts, themes, scrollback and cursor shape in Vector.
 ---
 # Configuration
 
-Vector deliberately starts with a compact, native interface. It is still pre-stable, and persistent configuration is not yet documented as supported.
+Vector includes graphical, persistent terminal preferences in the current native build.
 
-## Current controls
+## Open Preferences
 
-The native app supports keyboard-driven font zoom and zoom reset, tab navigation, terminal search, terminal reset, clipboard operations and a context menu. New tabs inherit the active tab’s local working directory when it can be resolved.
+Select **Preferences** from the application menu or press `Ctrl + comma`. Choose a font, terminal theme, scrollback limit and cursor shape, then save. The current implementation applies saved preferences to all open terminal windows and future sessions. Interactive synchronization testing is still pending.
+
+## Available settings
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| Font | Installed fonts and sizes | Monospace 12 |
+| Terminal theme | Dark or Light | Dark |
+| Scrollback | 100–200,000 lines | 50,000 |
+| Cursor shape | Block, I-beam or Underline | Block |
+
+## Configuration file
+
+Settings are saved in `~/.config/vector/preferences.ini`, or in `$XDG_CONFIG_HOME/vector/preferences.ini` when that environment variable is set.
+
+```ini
+[terminal]
+font=Monospace 12
+theme=dark
+scrollback=50000
+cursor=block
+```
+
+The accepted theme values are `dark` and `light`. Cursor values are `block`, `ibeam` and `underline`. Manual file edits are read when creating a new session; use the graphical Preferences dialog to apply settings to existing sessions.
 
 ## Shell environment
 
-The application launches your configured shell. Environment variables and tools are handled through the shell session rather than Vector-specific integrations.
+Vector launches your configured shell. Environment variables and command-line tools are managed through that shell, not through Vector-specific integrations.
 
 ## Not yet available
 
-Do not depend on a custom configuration file format, persistent preferences, profile editor, theme editor or user-configurable shortcuts: these are planned or under consideration, not shipping functionality.
-
-## Tracking configuration work
-
-Check the [roadmap](/roadmap) and [GitHub Issues](https://github.com/xanmoy/vector/issues) for current discussion. Any future configuration reference will be verified against the corresponding implementation.
+Session profiles, a custom color-palette editor, and configurable keyboard shortcuts are not documented as shipping. Follow the [roadmap](/roadmap) for future development.

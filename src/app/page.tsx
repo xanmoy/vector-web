@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Braces, Clipboard, Github, Keyboard, Layers, Monitor, Search, ScrollText, FolderOpen, TerminalSquare, Type, Zap } from "lucide-react";
+import { Braces, Clipboard, Github, Keyboard, Layers, Monitor, Search, ScrollText, FolderOpen, Settings, Menu, ShieldCheck, TerminalSquare, Type, Zap } from "lucide-react";
 import { TerminalDemo } from "@/components/terminal-demo";
 import { CopyCommand } from "@/components/copy-command";
 import { getRepository, getReleases } from "@/lib/github";
@@ -10,12 +10,15 @@ const features = [
   { icon: Monitor, title: "Desktop-native", description: "Built with GTK4 and Libadwaita, with Linux-native window controls and system styling." },
   { icon: TerminalSquare, title: "Real shell sessions", description: "VTE-backed pseudo-terminal sessions run your actual shell and command-line programs." },
   { icon: Layers, title: "Compact tabs", description: "Manage shell sessions with compact tabs that disappear when there is only one." },
-  { icon: Keyboard, title: "Keyboard-first", description: "Move between tabs, open sessions, and manage the terminal using familiar shortcuts." },
+  { icon: Keyboard, title: "Keyboard-first", description: "Move between tabs, open sessions, and manage the terminal using familiar shortcuts or graphical actions." },
   { icon: Clipboard, title: "Clipboard and selection", description: "Copy, paste, select all, and access terminal actions from the context menu." },
   { icon: Type, title: "Comfortable text", description: "Adjustable font zoom and consistent terminal styling for longer work sessions." },
-  { icon: Search, title: "Terminal search", description: "Find text within the active terminal session using a keyboard-accessible search bar." },
-  { icon: ScrollText, title: "Scrollback and scrollbar", description: "A visible scrollbar and 50,000 lines of scrollback per terminal session." },
+  { icon: Search, title: "Terminal search", description: "Find text within the active terminal session using a search bar with previous/next navigation and no-match feedback." },
+  { icon: ScrollText, title: "Scrollback and scrollbar", description: "A visible scrollbar with 50,000 lines of scrollback by default, configurable from 100 to 200,000." },
   { icon: FolderOpen, title: "Working directory continuity", description: "New tabs inherit the current local working directory when it can be resolved safely." },
+  { icon: Settings, title: "Persistent preferences", description: "Choose your terminal font, light or dark palette, scrollback limit and cursor shape. Save changes across open windows and future sessions." },
+  { icon: Menu, title: "Graphical controls", description: "Open new windows, find output, navigate tabs, zoom and access preferences or the shortcut reference from the application menu." },
+  { icon: ShieldCheck, title: "Safer session closing", description: "Closing a tab with a live shell prompts for confirmation before terminating its session." },
 ];
 export default async function Home() {
   const [repo, releases] = await Promise.all([getRepository(), getReleases()]);

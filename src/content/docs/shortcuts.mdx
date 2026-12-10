@@ -4,12 +4,13 @@ description: Keyboard controls implemented in the native Vector terminal.
 ---
 # Keyboard shortcuts
 
-These shortcuts are documented for the current GTK4/VTE native application.
+These shortcuts are documented for the current GTK4/VTE native application. Every listed action is also available from the graphical application menu, so memorizing shortcuts is optional.
 
 ## Tabs and sessions
 
 | Shortcut | Action |
 | --- | --- |
+| `Ctrl + Shift + N` | New window |
 | `Ctrl + Shift + T` | New tab |
 | `Ctrl + Shift + W` | Close tab |
 | `Ctrl + Page Up` | Previous tab |
@@ -26,7 +27,7 @@ These shortcuts are documented for the current GTK4/VTE native application.
 
 ## Search
 
-Open the find bar with `Ctrl + Shift + F`. Use Enter to go to the next match, or the previous/next buttons in the search bar. Search is scoped to the active terminal session.
+Open the find bar with `Ctrl + Shift + F`. Use Enter to go to the next match, or the previous/next buttons in the search bar. Search is scoped to the active terminal session. You can also open it using the header search button or Find in the application menu. A status message appears when no matches are found.
 
 ## Appearance and reset
 
@@ -36,6 +37,15 @@ Open the find bar with `Ctrl + Shift + F`. Use Enter to go to the next match, or
 | `Ctrl + Minus` | Zoom out |
 | `Ctrl + 0` | Reset font zoom |
 | `Ctrl + Shift + R` | Reset terminal |
+
+## Preferences and help
+
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl + comma` | Preferences |
+| `Ctrl + Shift + ?` | Keyboard shortcuts reference |
+
+Closing a tab with a live shell triggers a confirmation dialog. Choose Cancel to keep the session running.
 
 ## Configuration status
 

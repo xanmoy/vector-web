@@ -42,10 +42,14 @@ vector/
 └── LICENSE
 ```
 
+## Preferences and window actions
+
+GTK window actions expose the same operations to menus and keyboard shortcuts. Each window owns an AdwTabView, and each tab contains a VTE terminal. Preferences are stored using GLib GKeyFile in the user configuration directory and applied across active windows when saved.
+
 ## Separate Rust experiment
 
 The Rust/WGPU implementation is experimental. The native C application **does not use a custom WGPU renderer**. Architecture and performance descriptions for one implementation should not be attributed to the other.
 
 ## Testing priorities
 
-Manual desktop validation remains important for PTY lifecycle, resizing, Unicode, clipboard behavior, resource use and Wayland/X11 environments. See [GitHub Actions](https://github.com/xanmoy/vector/actions) for current CI results.
+Native Fedora CI builds the application, validates staged installation and desktop integration, and runs a headless X11 shell lifecycle smoke test that checks PTY attachment. Manual desktop validation remains important for PTY lifecycle, resizing, Unicode, clipboard behavior, resource use and Wayland/X11 environments. See [GitHub Actions](https://github.com/xanmoy/vector/actions) for current CI results.
