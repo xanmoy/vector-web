@@ -44,7 +44,7 @@ vector/
 
 ## Preferences and window actions
 
-GTK window actions expose the same operations to menus and keyboard shortcuts. Each window owns an AdwTabView, and each tab contains a VTE terminal. Preferences are stored using GLib GKeyFile in the user configuration directory and applied across active windows when saved.
+GTK window actions expose operations to graphical controls and keyboard shortcuts. Each window owns an AdwTabView; terminal tabs contain VTE widgets, while the dedicated Settings tab contains configuration and action controls. Session commands from Settings use a weak reference to the last active terminal page and refuse to target an unrelated page if it has closed. Preferences are stored using GLib GKeyFile in the user configuration directory and applied across active windows when saved.
 
 ## Separate Rust experiment
 

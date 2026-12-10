@@ -8,14 +8,14 @@ Vector includes graphical, persistent terminal preferences in the current native
 
 ## Open Preferences
 
-Select **Preferences** from the application menu or press `Ctrl + comma`. Choose a font, terminal theme, scrollback limit and cursor shape, then save. The current implementation applies saved preferences to all open terminal windows and future sessions. Interactive synchronization testing is still pending.
+Select the Settings gear in the header or press `Ctrl + comma`. Settings opens in a dedicated workspace tab, with Appearance, Terminal history, and Actions & shortcuts sections. Use Save to apply changes or Discard changes to reload saved values. Choose a font, terminal theme, scrollback limit and cursor shape, then save. The current implementation applies saved preferences to all open terminal windows and future sessions. Interactive synchronization testing is still pending.
 
 ## Available settings
 
 | Setting | Values | Default |
 | --- | --- | --- |
 | Font | Installed fonts and sizes | Monospace 12 |
-| Terminal theme | Dark or Light | Dark |
+| Application and terminal theme | Dark or Light | Dark |
 | Scrollback | 100–200,000 lines | 50,000 |
 | Cursor shape | Block, I-beam or Underline | Block |
 
@@ -31,7 +31,7 @@ scrollback=50000
 cursor=block
 ```
 
-The accepted theme values are `dark` and `light`. Cursor values are `block`, `ibeam` and `underline`. Manual file edits are read when creating a new session; use the graphical Preferences dialog to apply settings to existing sessions.
+The accepted theme values are `dark` and `light`. Cursor values are `block`, `ibeam` and `underline`. Manual file edits are read when creating a new session; use the graphical Settings tab to apply settings to existing sessions.
 
 ## Shell environment
 
