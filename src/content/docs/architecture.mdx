@@ -52,4 +52,4 @@ The Rust/WGPU implementation is experimental. The native C application **does no
 
 ## Testing priorities
 
-Native Fedora CI builds the application, validates staged installation and desktop integration, and runs a headless X11 shell lifecycle smoke test that checks PTY attachment. Manual desktop validation remains important for PTY lifecycle, resizing, Unicode, clipboard behavior, resource use and Wayland/X11 environments. See [GitHub Actions](https://github.com/xanmoy/vector/actions) for current CI results.
+Native Fedora CI builds the application, validates staged installation and desktop integration, and runs a headless X11 shell lifecycle smoke test that checks PTY attachment. Ubuntu 24.04 CI also validates staged installation and shell startup/exit under X11 and headless Weston with GDK_BACKEND=wayland, including PTY attachment. This smoke test passed; it does not establish full desktop compatibility. Manual desktop validation remains important for PTY lifecycle, resizing, Unicode, clipboard behavior, resource use and Wayland/X11 environments. See [GitHub Actions](https://github.com/xanmoy/vector/actions) for current CI results.

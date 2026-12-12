@@ -16,6 +16,16 @@ meson setup build-native native
 meson compile -C build-native
 ./build-native/vector`;
 
+export const ubuntuInstall = `sudo apt-get update
+sudo apt-get install -y build-essential meson ninja-build pkg-config \\
+  libgtk-4-dev libadwaita-1-dev libvte-2.91-gtk4-dev
+
+git clone https://github.com/xanmoy/vector.git
+cd vector
+meson setup build-native native
+meson compile -C build-native
+./build-native/vector`;
+
 export const nav = [
   { label: "Features", href: "/#features" },
   { label: "Download", href: "/download" },

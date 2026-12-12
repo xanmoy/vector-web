@@ -8,7 +8,7 @@ Vector is a native GTK4, Libadwaita and VTE terminal emulator for Linux. The cur
 
 ## What you need
 
-A Linux desktop, a C compiler, Meson, Ninja, and the GTK4, Libadwaita and GTK4-compatible VTE development packages. Fedora is the primary development target.
+A Linux desktop, a C compiler, Meson, Ninja, and the GTK4, Libadwaita and GTK4-compatible VTE development packages. Fedora is the primary development target; Ubuntu 24.04 is also covered by native build and PTY smoke tests. See the [installation guide](/docs/installation) for Ubuntu commands.
 
 ## Clone and build
 
@@ -32,7 +32,7 @@ Vector launches a real shell through a VTE-backed PTY session, using a valid `$S
 
 The header includes New Tab, Find and Settings buttons. Settings opens as a dedicated tab with Appearance, Terminal history, and Actions & shortcuts. The latter groups window and tab actions, clipboard commands, search, zoom and shortcut references. Session actions target the last active terminal in the window; if it is gone, select a terminal first. You can open a separate terminal window through New Window.
 
-Closing a tab with a live shell prompts for confirmation. This does not guarantee protection against every way a process can be terminated.
+Closing a terminal tab with a live shell prompts for confirmation; closing the Settings tab does not. This does not guarantee protection against every way a process can be terminated.
 
 ## Personalize your workspace
 

@@ -4,7 +4,7 @@ description: Build, update, install and uninstall Vector on Linux.
 ---
 # Installation
 
-Vector currently provides a documented Fedora source build. Other distributions are **not yet verified**. No RPM, DEB, Flatpak or AppImage should be assumed available until published in [GitHub Releases](https://github.com/xanmoy/vector/releases).
+Vector provides a documented Fedora source build and a CI-verified Ubuntu 24.04 build. Other distributions remain unverified. No RPM, DEB, Flatpak or AppImage should be assumed available until published in [GitHub Releases](https://github.com/xanmoy/vector/releases).
 
 ## Fedora requirements
 
@@ -18,6 +18,22 @@ Vector currently provides a documented Fedora source build. Other distributions 
 sudo dnf install git gcc meson ninja-build \
   pkgconf-pkg-config gtk4-devel \
   libadwaita-devel vte291-gtk4-devel
+
+git clone https://github.com/xanmoy/vector.git
+cd vector
+meson setup build-native native
+meson compile -C build-native
+./build-native/vector
+```
+
+## Ubuntu 24.04
+
+Native Ubuntu CI validates compilation, staged installation and shell lifecycle under X11 and headless Weston (Wayland).
+
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential meson ninja-build pkg-config \
+  libgtk-4-dev libadwaita-1-dev libvte-2.91-gtk4-dev
 
 git clone https://github.com/xanmoy/vector.git
 cd vector
@@ -53,4 +69,4 @@ sudo ninja -C build-native uninstall
 
 ## Other distributions
 
-Ubuntu, Debian, Arch and other Linux distributions require equivalent packages. Build and runtime behavior have not yet been validated, so avoid treating translated package commands as tested instructions.
+Debian, Arch and other Linux distributions require equivalent packages. Build and runtime behavior have not yet been validated, so avoid treating translated package commands as tested instructions.

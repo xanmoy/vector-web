@@ -35,7 +35,15 @@ sudo meson install -C build-native
 
 ## Terminal rendering or keyboard problems
 
-Note whether you are using Wayland or X11, how to reproduce the behavior, and your relevant library versions. Compatibility testing is ongoing.
+Note whether you are using Wayland or X11, how to reproduce the behavior, and your relevant library versions. Native Ubuntu CI includes a headless Weston Wayland smoke test for shell startup and exit. Interactive desktop compatibility testing is ongoing.
+
+In a Wayland desktop session, you can explicitly test the GTK Wayland backend:
+
+```bash
+GDK_BACKEND=wayland ./build-native/vector
+```
+
+Run this from your source checkout with an active Wayland compositor.
 
 ## Preferences do not apply
 
