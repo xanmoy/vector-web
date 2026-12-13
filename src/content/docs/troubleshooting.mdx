@@ -45,6 +45,10 @@ GDK_BACKEND=wayland ./build-native/vector
 
 Run this from your source checkout with an active Wayland compositor.
 
+## Shell startup fails
+
+The current native build gives asynchronous shell startup a 30-second timeout. If startup fails, Vector displays a `Shell startup failed` message in the terminal. Close that tab and open a new session to retry. If the error persists, check that your configured shell is executable and include the exact error in a bug report. The timeout applies to shell startup, not to commands running in an established session.
+
 ## Preferences do not apply
 
 Open Settings using the header gear and save after changing settings. If saving fails, inspect the message in the Settings tab and confirm your user can write to the Vector configuration directory. Manually edited configuration is read when creating a new session.

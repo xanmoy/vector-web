@@ -18,7 +18,7 @@ const features = [
   { icon: FolderOpen, title: "Working directory continuity", description: "New tabs inherit the current local working directory when it can be resolved safely." },
   { icon: Settings, title: "Persistent preferences", description: "Choose your terminal font, light or dark application and terminal theme, scrollback limit and cursor shape. Save changes across open windows and future sessions." },
   { icon: Menu, title: "Settings workspace", description: "Open new windows, find output, navigate tabs, zoom and access preferences or the shortcut reference from the dedicated Settings tab." },
-  { icon: ShieldCheck, title: "Safer session closing", description: "Closing a tab with a live shell prompts for confirmation before terminating its session." },
+  { icon: ShieldCheck, title: "Safer session closing", description: "Closing a tab or window containing a live shell prompts for confirmation before closing its sessions." },
 ];
 export default async function Home() {
   const [repo, releases] = await Promise.all([getRepository(), getReleases()]);
