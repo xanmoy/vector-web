@@ -1,27 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Braces, Clipboard, Github, Keyboard, Layers, Monitor, Search, ScrollText, FolderOpen, Settings, Menu, ShieldCheck, TerminalSquare, Type, Zap } from "lucide-react";
+import { Github, Keyboard, Layers, Search, Settings, ShieldCheck, TerminalSquare } from "lucide-react";
 import { TerminalDemo } from "@/components/terminal-demo";
 import { CopyCommand } from "@/components/copy-command";
-import { getRepository, getReleases } from "@/lib/github";
 import { fedoraInstall, site } from "@/lib/site";
+
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+
 const features = [
-  { icon: Monitor, title: "Desktop-native", description: "Built with GTK4 and Libadwaita, with Linux-native window controls and system styling." },
-  { icon: TerminalSquare, title: "Real shell sessions", description: "VTE-backed pseudo-terminal sessions run your actual shell and command-line programs." },
-  { icon: Layers, title: "Compact tabs", description: "Manage shell sessions with compact tabs that disappear when there is only one." },
-  { icon: Keyboard, title: "Keyboard-first", description: "Move between tabs, open sessions, and manage the terminal using familiar shortcuts or graphical actions." },
-  { icon: Clipboard, title: "Clipboard and selection", description: "Copy, paste, select all, and access terminal actions from the context menu." },
-  { icon: Type, title: "Comfortable text", description: "Adjustable font zoom and consistent terminal styling for longer work sessions." },
-  { icon: Search, title: "Terminal search", description: "Find text within the active terminal session using a search bar with previous/next navigation and no-match feedback." },
-  { icon: ScrollText, title: "Scrollback and scrollbar", description: "A visible scrollbar with 50,000 lines of scrollback by default, configurable from 100 to 200,000." },
-  { icon: FolderOpen, title: "Working directory continuity", description: "New tabs inherit the current local working directory when it can be resolved safely." },
-  { icon: Settings, title: "Persistent preferences", description: "Choose your terminal font, light or dark application and terminal theme, scrollback limit and cursor shape. Save changes across open windows and future sessions." },
-  { icon: Menu, title: "Settings workspace", description: "Open new windows, find output, navigate tabs, zoom and access preferences or the shortcut reference from the dedicated Settings tab." },
-  { icon: ShieldCheck, title: "Safer session closing", description: "Closing a tab or window containing a live shell prompts for confirmation before closing its sessions." },
+  { icon: TerminalSquare, title: "Native shell sessions", description: "VTE terminal emulation and real PTYs run your configured shell and CLI tools." },
+  { icon: Layers, title: "Tabs and windows", description: "Compact tabs, multiple windows and working-directory inheritance for local sessions." },
+  { icon: Search, title: "Search and scrollback", description: "Search the active terminal and retain 50,000 lines by default (100–200,000 configurable)." },
+  { icon: Keyboard, title: "Keyboard and clipboard", description: "Shortcuts for tab navigation, font zoom, copy, paste and terminal actions." },
+  { icon: Settings, title: "Persistent preferences", description: "Dedicated Settings tab for fonts, themes, history and cursor shape; saved to preferences.ini." },
+  { icon: ShieldCheck, title: "Session lifecycle", description: "Bounded shell startup and confirmation before closing live terminals." },
 ];
-export default async function Home() {
-  const [repo, releases] = await Promise.all([getRepository(), getReleases()]);
+
+const stack = [
+  ["Application", "C / GTK4 / Libadwaita"],
+  ["Terminal", "VTE 2.91 / PTY"],
+  ["Build", "Meson / Ninja"],
+  ["CI targets", "Fedora / Ubuntu 24.04"],
+  ["Backend smoke tests", "X11 / headless Wayland"],
+  ["License", "GPL-3.0-or-later"],
+] as const;
+
+export default function Home() {
   const structuredData = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -34,15 +38,73 @@ export default async function Home() {
     softwareVersion: "0.1.0",
     author: { "@type": "Person", name: "Tanmoy Ganguly", url: "https://www.xanmoy.dev" },
   }).replace(/</g, "\\u003c");
-  return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
-    <section className="hero shell"><div className="eyebrow"><span className="status-dot"/> Open source · Native Linux</div><h1>Your terminal.<br/><span>Your workspace.</span></h1><p className="hero-desc">A thoughtfully designed native Linux terminal for developers, data engineers and infrastructure professionals who live on the command line.</p><div className="button-row"><Link className="btn btn-primary" href="/download">Build from source </Link><a className="btn" href={site.repo} target="_blank" rel="noopener noreferrer"><Github size={16}/> View on GitHub </a></div><div className="hero-note">v0.1.0 · Active development · Pre-stable</div><TerminalDemo/></section>
-    <section className="section"><div className="shell two-columns"><div><span className="eyebrow">01 / Philosophy</span><h2>Built for the way<br/>engineers work.</h2><p>A terminal is not a destination. It is where real work happens. Vector keeps the interface quiet and the command line in focus.</p></div><div><div className="editorial-line"><strong>Less interface. More flow.</strong><p>Restraint in the UI creates more space for commands, logs and output.</p></div><div className="editorial-line"><strong>At home on Linux.</strong><p>Uses the native GTK stack instead of simulating another desktop.</p></div><div className="editorial-line"><strong>Comfort for longer sessions.</strong><p>Readable text, keyboard navigation and practical session management.</p></div></div></div></section>
-    <section className="section" id="features"><div className="shell"><div className="section-intro"><span className="eyebrow">02 / Capabilities</span><h2>The essentials, considered.</h2><p>Implemented in the current native application. No speculative features presented as shipping.</p></div><div className="feature-grid">{features.map(({ icon: Icon, title, description }) => <div className="feature-item" key={title}><Icon size={22} strokeWidth={1.6}/><h3>{title}</h3><p>{description}</p></div>)}</div><p className="muted" style={{fontSize:12,marginTop:20}}>Compatibility, accessibility and performance testing are ongoing. <Link className="accent" href="/roadmap">See the roadmap →</Link></p></div></section>
-    <section className="section"><div className="shell"><div className="section-intro"><span className="eyebrow">03 / Workflows</span><h2>One terminal. Many disciplines.</h2><p>Vector runs your shell. Use the tools you already rely on—without proprietary integrations or a new workflow to learn.</p></div><div className="workflow-grid">{[{n:"01",title:"Data engineering",desc:"Inspect datasets, validate transformations and work with database clients and pipeline tooling.",tools:"Python / SQL / Airflow / Spark / Kafka / ClickHouse"},{n:"02",title:"DevOps & SRE",desc:"Operate containers, inspect cluster state, work remotely and troubleshoot production systems.",tools:"Docker / Kubernetes / Terraform / SSH"},{n:"03",title:"Software development",desc:"Move comfortably between editors, Git, builds, tests and local development servers.",tools:"Git / package managers / compilers / test suites"},{n:"04",title:"Platform engineering",desc:"Work across cloud environments and infrastructure CLIs using familiar terminal conventions.",tools:"Cloud CLIs / remote hosts / infrastructure tools"}].map(w => <div className="workflow-card" key={w.n}><span>{w.n} / WORKSPACE</span><h3>{w.title}</h3><p>{w.desc}</p><div className="tools">{w.tools}</div></div>)}</div></div></section>
-    <section className="section"><div className="shell two-columns"><div><span className="eyebrow">04 / Under the hood</span><h2>Native by architecture.</h2><p>Vector&apos;s current desktop frontend is written in C, using GTK4, Libadwaita and VTE. Meson and Ninja handle the build.</p><p>VTE provides rendering, terminal emulation and PTY behavior. A separate experimental Rust/WGPU implementation exists in the repository; it is not the renderer used by the native app.</p><Link className="btn" href="/docs/architecture">Explore the architecture </Link></div><div className="architecture-flow">{["GTK4 / Libadwaita", "Tab and session management", "VTE terminal widget", "Pseudo-terminal (PTY)", "Shell / CLI applications"].map((item,i) => <div key={item}><div className="architecture-node">{item}</div>{i<4&&<div className="architecture-arrow">↓</div>}</div>)}</div></div></section>
-    <section className="section"><div className="shell two-columns"><div><span className="eyebrow">05 / Get started</span><h2>Build it. Run it.<br/>Make it yours.</h2><p>Vector is currently source-first. Fedora is the primary development target, with a reproducible native build using Meson.</p><Link className="btn" href="/docs/installation">Full installation guide </Link></div><CopyCommand command={fedoraInstall} label="FEDORA / VERIFIED PROJECT INSTRUCTIONS"/></div></section>
-    <section className="section"><div className="shell two-columns"><div><span className="eyebrow">06 / Open source</span><h2>Built in the open.</h2><p>Vector is open-source under GPL-3.0-or-later. Explore the implementation, report reproducible issues, or contribute to the project as it matures.</p><div className="button-row"><a href={site.repo} className="btn btn-primary" target="_blank" rel="noopener noreferrer"><Braces size={16}/> Source code</a><a href={`${site.repo}/issues`} className="btn" target="_blank" rel="noopener noreferrer">Report an issue</a><Link href="/contribute" className="btn">Contribute</Link></div></div><div className="info-card"><div className="eyebrow">Repository snapshot</div>{repo ? <div className="stats"><div><strong>{repo.stargazers_count.toLocaleString()}</strong><span>STARS</span></div><div><strong>{repo.forks_count.toLocaleString()}</strong><span>FORKS</span></div><div><strong>{repo.open_issues_count.toLocaleString()}</strong><span>OPEN ISSUES + PRS</span></div></div> : <p>GitHub statistics are temporarily unavailable.</p>}<div className="editorial-line"><strong>License</strong><p>{repo?.license?.spdx_id || "GPL-3.0-or-later"}</p></div><div className="editorial-line"><strong>Latest published release</strong><p>{releases?.[0] ? <a href={releases[0].html_url}>{releases[0].tag_name}</a> : releases === null ? "GitHub release status temporarily unavailable" : "No published release yet"}</p></div><div className="editorial-line"><strong>Continuous integration</strong><p><a href={`${site.repo}/actions`} target="_blank" rel="noopener noreferrer" className="accent">View current GitHub Actions status ↗</a></p></div></div></div></section>
-    <section className="section cta-section"><div className="shell"><Zap className="accent" size={25}/><h2>Make the command line<br/>your workspace.</h2><p>Try the native build, follow the roadmap, and help shape a terminal designed around everyday engineering.</p><div className="button-row"><Link className="btn btn-primary" href="/download">Get started </Link><a className="btn" href={site.repo} target="_blank" rel="noopener noreferrer"><Github size={16}/> GitHub</a></div></div></section>
-  </>;
+
+  return (
+    <div className="home-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
+
+      <section className="hero shell">
+        <div className="eyebrow"><span className="status-dot" /> Open source · Linux</div>
+        <h1>Native Linux terminal.</h1>
+        <p className="hero-desc">A GTK4 and VTE-based terminal emulator for software development, data engineering and infrastructure workflows.</p>
+        <div className="button-row">
+          <Link className="btn btn-primary" href="/download">Build from source</Link>
+          <a className="btn" href={site.repo} target="_blank" rel="noopener noreferrer"><Github size={16} /> View on GitHub</a>
+        </div>
+        <div className="hero-note">v0.1.0 · Source build · Pre-stable</div>
+        <TerminalDemo />
+      </section>
+
+      <section className="section" id="features">
+        <div className="shell">
+          <div className="section-intro">
+            <h2>Terminal capabilities</h2>
+            <p>Implemented in the current native application.</p>
+          </div>
+          <div className="feature-grid">
+            {features.map(({ icon: Icon, title, description }) => (
+              <div className="feature-item" key={title}>
+                <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            ))}
+          </div>
+          <div className="home-inline-links">
+            <Link href="/docs/getting-started">Getting started</Link>
+            <Link href="/docs/configuration">Configuration</Link>
+            <Link href="/docs/shortcuts">Keyboard shortcuts</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell two-columns home-engineering">
+          <div>
+            <h2>Native architecture</h2>
+            <dl className="home-stack">
+              {stack.map(([label, value]) => (
+                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
+            <p className="home-detail">The Rust/WGPU experiment in the repository is not the renderer used by the native app. CI smoke tests do not establish full desktop compatibility.</p>
+            <div className="home-inline-links">
+              <Link href="/docs/architecture">Architecture</Link>
+              <a href={`${site.repo}/actions`} target="_blank" rel="noopener noreferrer">CI results</a>
+              <Link href="/roadmap">Roadmap</Link>
+            </div>
+          </div>
+          <div>
+            <h2>Build and run</h2>
+            <p>Start with Fedora or Ubuntu 24.04. Vector is currently distributed as source.</p>
+            <CopyCommand command={fedoraInstall} label="FEDORA / BASH" />
+            <div className="home-inline-links">
+              <Link href="/docs/installation">Ubuntu &amp; installation guide</Link>
+              <Link href="/changelog">Changelog</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

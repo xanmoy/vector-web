@@ -61,3 +61,46 @@ html{scroll-padding-top:94px}
 .article-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .article-tags span{font-size:11px;border:1px solid var(--border);border-radius:4px;padding:3px 8px;color:var(--secondary)}
 @media(max-width:900px){.article-layout{display:flex;flex-direction:column;gap:0;max-width:800px;margin-inline:auto}.article-toc{position:static;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px;order:-1;width:100%}}
+
+/* Compact technical landing page; shared documentation and download styles are unchanged. */
+.home-page .hero{padding:64px 0 28px}
+.home-page .hero h1{font-size:clamp(40px,6vw,76px);margin:18px auto 14px;letter-spacing:-.065em}
+.home-page .hero-desc{max-width:660px;font-size:16px}
+.home-page .hero .button-row{margin:22px 0 13px}
+.home-page .terminal-showcase{margin-top:30px}
+.home-page .demo-tabs{margin-bottom:12px}
+.home-page .terminal-output{padding:18px 24px 24px;min-height:270px}
+.home-page .demo-disclaimer{margin:10px auto 0}
+.home-page .section{padding:54px 0}
+.home-page .section-intro{margin-bottom:24px}
+.home-page .section h2{font-size:clamp(26px,3vw,36px);margin:0 0 12px}
+.home-page .section-intro p{margin:0;font-size:14px}
+.home-page .feature-item{padding:20px}
+.home-page .feature-item svg{margin-bottom:12px}
+.home-page .feature-item h3{margin-bottom:6px}
+.home-page .home-inline-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px;font-size:13px;font-weight:550}
+.home-page .home-inline-links a{color:var(--accent)}
+.home-page .home-inline-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.home-page .home-engineering{align-items:start;gap:42px}
+.home-page .home-engineering p{font-size:14px;margin:0 0 14px}
+.home-page .home-stack{margin:0 0 14px;border-top:1px solid var(--border)}
+.home-page .home-stack div{display:grid;grid-template-columns:minmax(105px, 1fr) minmax(0, 1.45fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
+.home-page .home-stack dt{color:var(--secondary)}
+.home-page .home-stack dd{margin:0;font-family:var(--font-geist-mono),monospace;overflow-wrap:anywhere}
+.home-page .home-engineering .home-detail{color:var(--muted);font-size:12px}
+.home-page .command-block pre{margin:0}
+@media(max-width:760px){
+  .home-page .hero{padding:44px 0 24px}
+  .home-page .hero h1{font-size:clamp(36px,9vw,58px)}
+  .home-page .hero-desc{font-size:15px}
+  .home-page .terminal-showcase{margin-top:24px}
+  .home-page .terminal-output{padding:16px 15px 24px;min-height:260px}
+  .home-page .section{padding:36px 0}
+  .home-page .home-engineering{gap:32px}
+}
+@media(max-width:470px){
+  .home-page .feature-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 12px;padding:15px}
+  .home-page .feature-item svg{grid-row:1 / span 2;margin:2px 0 0}
+  .home-page .feature-item h3{margin:0}
+  .home-page .feature-item p{grid-column:2}
+}
