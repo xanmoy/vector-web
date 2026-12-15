@@ -4,7 +4,7 @@ export const site = {
   repo: "https://github.com/xanmoy/vector",
   websiteRepo: "https://github.com/xanmoy/vector-web",
   author: "Tanmoy Ganguly",
-  description: "An open-source Linux terminal emulator built with GTK4, Libadwaita and VTE.",
+  description: "A thoughtfully designed native Linux terminal for people who live on the command line.",
   license: "GPL-3.0-or-later",
 } as const;
 
@@ -27,10 +27,11 @@ meson compile -C build-native
 ./build-native/vector`;
 
 export const nav = [
-  { label: "Install", href: "/download" },
-  { label: "Docs", href: "/docs" },
+  { label: "Features", href: "/#features" },
+  { label: "Download", href: "/download" },
+  { label: "Documentation", href: "/docs" },
   { label: "Changelog", href: "/changelog" },
-  { label: "Contribute", href: "/contribute" },
+  { label: "Roadmap", href: "/roadmap" },
 ];
 
 export const docs = [
