@@ -10,12 +10,12 @@ const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display:
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Vector — A Native Linux Terminal for Engineers", template: "%s — Vector" },
-  description: "Vector is an open-source native Linux terminal designed for developers, data engineers and DevOps professionals who live on the command line.",
+  title: { default: "Vector — Open-source Linux terminal", template: "%s — Vector" },
+  description: "Vector is an open-source Linux terminal emulator built with GTK4, Libadwaita and VTE.",
   alternates: { canonical: "/" },
   icons: { icon: "/branding/vector.png", apple: "/branding/vector.png" },
-  openGraph: { title: "Vector — Your terminal. Your workspace.", description: site.description, type: "website", url: site.url, siteName: "Vector", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", title: "Vector — Your terminal. Your workspace.", description: site.description, images: ["/opengraph-image"] },
+  openGraph: { title: "Vector — Open-source Linux terminal", description: site.description, type: "website", url: site.url, siteName: "Vector", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title: "Vector — Open-source Linux terminal", description: site.description, images: ["/opengraph-image"] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#101012" };
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
