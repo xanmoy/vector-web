@@ -30,7 +30,7 @@ Vector launches a real shell through a VTE-backed PTY session, using a valid `$S
 
 ## Use the graphical controls
 
-The header includes New Tab, Find and Settings buttons. Settings opens as a dedicated tab with Appearance, Terminal history, and Actions & shortcuts. The latter groups window and tab actions, clipboard commands, search, zoom and shortcut references. Session actions target the last active terminal in the window; if it is gone, select a terminal first. You can open a separate terminal window through New Window.
+The header includes New Tab, Find and Settings buttons. Settings opens as a dedicated tab with Appearance, Terminal history, and Actions & shortcuts. The latter groups window and tab actions, clipboard commands, search, zoom and shortcut references. Session actions prefer the last active terminal in the window. If it is gone, select the intended terminal before using Paste, Reset or Close Tab; other session actions may fall back to another available terminal. You can open a separate terminal window through New Window.
 
 Closing a terminal tab with a live shell prompts for confirmation; closing the Settings tab does not. Closing a window containing any live shell also prompts for confirmation. This does not guarantee protection against every way a process can be terminated.
 

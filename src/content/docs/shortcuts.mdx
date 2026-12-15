@@ -45,7 +45,7 @@ Open the find bar with `Ctrl + Shift + F`. Use Enter to go to the next match, or
 | `Ctrl + comma` | Settings |
 | `Ctrl + Shift + ?` | Actions & shortcuts in Settings |
 
-Session actions run from Settings target the last active terminal in that window. If it is no longer available, select a terminal first. New Tab and New Window do not require a target.
+Session actions run from Settings prefer the last active terminal in that window. If it is no longer available, Paste, Reset and Close Tab require you to select the intended terminal first; other session actions may fall back to another available terminal. New Tab and New Window do not require a target.
 
 Closing a terminal tab with a live shell triggers a confirmation dialog. The Settings tab is not a shell session and closes without that prompt. Closing a window containing any live shell also prompts for confirmation. Choose Cancel to keep the session running.
 
